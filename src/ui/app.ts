@@ -1903,9 +1903,9 @@ function noteView(note: Note): Html {
           />
         </label>
       </div>
-      ${live ? recorderBar(note) : startCard(note)}
       ${live ? liveBody(note) : noteTabs(note)}
     </div>
+    <div class="rec-dock">${live ? recorderBar(note) : startCard(note)}</div>
   </div>`;
 }
 
@@ -1959,26 +1959,19 @@ function recorderBar(note: Note): Html {
 function startCard(note: Note): Html {
   const fresh = note.status === 'draft';
   return html`<div class="start-card">
-    <div class="start-copy">
-      <h2>${fresh ? 'Recording' : 'Recording stopped'}</h2>
-    </div>
-    <div class="start-actions">
-      <label class="switch-row">
-        <input
-          type="checkbox"
-          data-change="include-system"
-          ${ui.db.settings.includeSystemAudio ? raw('checked') : ''}
-        />
-        <span>System audio</span>
-      </label>
-      <button
-        class="record-btn"
-        data-act="start-recording"
-        data-id="${note.id}"
-      >
-        ${icon('mic', 14)} ${fresh ? 'Start recording' : 'Continue recording'}
-      </button>
-    </div>
+    <button class="record-btn" data-act="start-recording" data-id="${note.id}">
+      <span class="rec-dot idle"></span>
+      ${fresh ? 'Start recording' : 'Continue recording'}
+    </button>
+    <label class="switch-row">
+      <input
+        type="checkbox"
+        role="switch"
+        data-change="include-system"
+        ${ui.db.settings.includeSystemAudio ? raw('checked') : ''}
+      />
+      <span>System audio</span>
+    </label>
   </div>`;
 }
 
@@ -2388,7 +2381,6 @@ function renderAll(): void {
   mount(
     root,
     html`<div class="app ${ui.railClosed ? 'rail-closed' : ''}">
-        ${topBar()}
         <div class="workspace">
           ${railView()}
           <main
@@ -2581,38 +2573,45 @@ function captureShortcut(): Html {
   </button>`;
 }
 
-function topBar(): Html {
-  return html`<header class="topbar">
-    <button
-      class="rail-toggle tiny-btn"
-      data-act="toggle-rail"
-      aria-label="${ui.railClosed ? 'Expand sidebar' : 'Collapse sidebar'}"
-      aria-expanded="${String(!ui.railClosed)}"
-      aria-controls="sidebar"
-    >
-      ${icon('panel', 18)}
-    </button>
-    <button
-      class="brand"
-      data-act="nav"
-      data-view="home"
-      aria-label="Lilt home"
-    >
-      ${brandMark(30)} <span>Lilt</span>
-    </button>
+function railHead(): Html {
+  return html`<div class="rail-head">
+      <button
+        class="brand"
+        data-act="nav"
+        data-view="home"
+        aria-label="Lilt home"
+      >
+        ${brandMark(24)} <span>Lilt</span>
+      </button>
+      <button
+        class="rail-toggle tiny-btn"
+        data-act="toggle-rail"
+        aria-label="${ui.railClosed ? 'Expand sidebar' : 'Collapse sidebar'}"
+        aria-expanded="${String(!ui.railClosed)}"
+        aria-controls="sidebar"
+      >
+        ${icon('panel', 16)}
+      </button>
+    </div>
     <label class="top-search">
-      ${icon('search', 17)}
+      ${icon('search', 15)}
       <input
         type="search"
-        placeholder="Search notes"
+        placeholder="Search"
         value="${ui.query}"
         data-input="search"
         aria-label="Search notes"
       />
       <kbd aria-hidden="true">${shortcutKey}K</kbd>
     </label>
-    <div class="top-actions">
-      <div id="capture-shortcut" aria-live="polite">${captureShortcut()}</div>
+    <div class="rail-actions">
+      <button
+        class="primary-btn new-note-btn"
+        data-act="new-note"
+        title="New note (${shortcutKey}N)"
+      >
+        ${icon('plus', 15)} <span>New note</span>
+      </button>
       <button
         class="ghost-btn ask-trigger"
         data-act="open-chat"
@@ -2621,17 +2620,10 @@ function topBar(): Html {
         aria-expanded="${String(ui.chatOpen)}"
         aria-controls="chat-root"
       >
-        ${icon('chat', 16)} <span>Ask Lilt</span>
-      </button>
-      <button
-        class="primary-btn"
-        data-act="new-note"
-        title="New note (${shortcutKey}N)"
-      >
-        ${icon('plus', 17)} New note
+        ${icon('chat', 15)} <span>Ask</span>
       </button>
     </div>
-  </header>`;
+    <div id="capture-shortcut" aria-live="polite">${captureShortcut()}</div>`;
 }
 
 function railView(): Html {
@@ -2645,6 +2637,7 @@ function railView(): Html {
     id="sidebar"
     aria-label="Workspace navigation"
   >
+    ${railHead()}
     <nav class="rail-nav" aria-label="Main">
       ${navButton('home', 'Meeting desk', 'home')}
       ${navButton('notes', 'All notes', 'notes')}
@@ -3584,7 +3577,7 @@ function settingsView(): Html {
 
     <div class="settings-layout">
       <nav class="settings-nav" aria-label="Settings sections">
-        ${sections.map(([id, label]) => html`<button data-act="settings-section" data-section="${id}">${label}${icon('arrowRight', 12)}</button>`)}
+        ${sections.map(([id, label]) => html`<button data-act="settings-section" data-section="${id}">${label}</button>`)}
       </nav>
       <div>${settingsContent()}</div>
     </div>
@@ -5631,6 +5624,7 @@ function onKeyDown(event: KeyboardEvent): void {
 
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
+    if (ui.railClosed) toggleRail();
     const field = document.querySelector<HTMLInputElement>(
       '[data-input="search"]',
     );
