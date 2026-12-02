@@ -38,6 +38,7 @@ import {
   visibleNotes,
   cosineSimilarity,
   SPEAKER_MATCH_THRESHOLD,
+  noteSummary,
 } from './logic.ts';
 import { isPendingChunkPath } from './pending-path.ts';
 import { createSeed } from './seed.ts';
@@ -671,4 +672,30 @@ test('the JSON fallback only wins when a failed save is newer than IndexedDB', (
   );
   // Garbage timestamps never win.
   assert.equal(shouldImportFallback(idbMs + 1000, idb, 'nope'), false);
+});
+
+test('noteSummary joins bullets and drops list markers', () => {
+  const base = { enhanced: null, transcript: [] };
+  assert.equal(
+    noteSummary({
+      ...base,
+      rawNotes: '- Empty state\n\n* Use a sample\n## Next\n1. Ship it',
+    }),
+    'Empty state · Use a sample · Next · Ship it',
+  );
+  assert.equal(
+    noteSummary({
+      ...base,
+      rawNotes: 'ignored',
+      enhanced: {
+        sections: [
+          {
+            heading: 'The bet',
+            bullets: [{ text: 'Make it effortless' }, { text: 'Measure it' }],
+          },
+        ],
+      },
+    }),
+    'Make it effortless · Measure it',
+  );
 });

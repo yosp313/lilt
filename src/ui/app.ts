@@ -2911,8 +2911,8 @@ function noteRow(note: Note): Html {
   if (ui.view.name === 'trash') {
     return html`<article class="note-row trash-row">
       <div class="row-main">
-        <div class="row-title">${note.title}</div>
-        <div class="row-snippet">${noteSummary(note)}</div>
+        <div class="row-title" dir="auto">${note.title}</div>
+        <div class="row-snippet" dir="auto">${noteSummary(note)}</div>
         <div class="row-meta">
           <span>Deleted ${relativeDate(note.deletedAt ?? note.updatedAt)}</span>
         </div>
@@ -2957,14 +2957,14 @@ function noteRow(note: Note): Html {
     >
       <span class="row-copy">
         <span class="row-top">
-          <span class="row-title">${note.title}</span>
+          <span class="row-title" dir="auto">${note.title}</span>
           ${
             note.status === 'recording'
               ? html` <span class="rec-mini">Recording</span> `
               : ''
           }
         </span>
-        <span class="row-snippet">${noteSummary(note)}</span>
+        <span class="row-snippet" dir="auto">${noteSummary(note)}</span>
       </span>
       <span class="row-meta">
         <span>${relativeDate(note.createdAt)}</span>
@@ -3149,10 +3149,11 @@ function homeView(): Html {
                         data-act="open-note"
                         data-id="${note.id}"
                       >
-                        <span class="latest-icon">${icon('notes', 17)}</span>
                         <span class="latest-copy">
-                          <span class="latest-title">${note.title}</span>
-                          <span class="latest-snippet"
+                          <span class="latest-title" dir="auto"
+                            >${note.title}</span
+                          >
+                          <span class="latest-snippet" dir="auto"
                             >${noteSummary(note)}</span
                           >
                         </span>

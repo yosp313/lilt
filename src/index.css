@@ -282,8 +282,7 @@ kbd {
   padding: 2px 6px 2px 2px;
   border-radius: var(--radius-medium);
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -794,9 +793,9 @@ kbd {
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 10px 0;
-  padding: 6px 6px 6px 14px;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 4px 4px 4px 16px;
   border-radius: var(--radius-large);
   background: var(--dock);
   color: var(--on-dock);
@@ -807,12 +806,12 @@ kbd {
 .bulk-actions {
   margin-left: auto;
   display: flex;
-  gap: 2px;
+  gap: 4px;
 }
 
 .bulk-bar .tiny-btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   color: color-mix(in srgb, var(--on-dock) 80%, transparent);
 }
 
@@ -848,7 +847,18 @@ kbd {
 
 .note-row.active,
 .note-row.checked {
-  background: var(--accent-tint);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+/* Adjacent checked rows read as one block. */
+.note-row.checked:has(+ .note-row.checked) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.note-row.checked + .note-row.checked {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .note-row:focus-within {
@@ -907,7 +917,6 @@ kbd {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: -0.005em;
   color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -915,6 +924,14 @@ kbd {
   flex: 1;
   unicode-bidi: plaintext;
   text-align: start;
+}
+
+/* RTL titles and snippets keep the list's left edge. */
+.row-title,
+.row-snippet,
+.latest-title,
+.latest-snippet {
+  text-align: left;
 }
 
 .row-snippet {
@@ -1072,7 +1089,7 @@ kbd {
   font-size: 28px;
   line-height: 1.15;
   letter-spacing: -0.028em;
-  font-weight: 700;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -1333,8 +1350,7 @@ kbd {
 .blank-state h2 {
   margin: 4px 0 0;
   font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -1427,7 +1443,7 @@ kbd {
 .latest-row {
   width: 100%;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 14px;
   align-items: center;
   padding: 12px;
@@ -1443,7 +1459,7 @@ kbd {
   content: '';
   position: absolute;
   top: 0;
-  left: 58px;
+  left: 12px;
   right: 12px;
   border-top: 1px solid var(--line);
 }
@@ -1476,17 +1492,6 @@ kbd {
 .latest-row:focus-visible > .icon:last-child {
   opacity: 1;
   transform: none;
-}
-
-.latest-icon {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-medium);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--accent);
 }
 
 .latest-copy {
@@ -1632,7 +1637,7 @@ kbd {
   box-shadow: none;
   font-size: clamp(26px, 4.4cqi, 36px);
   line-height: 1.18;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.032em;
   color: var(--ink);
 }
@@ -2061,8 +2066,7 @@ kbd {
 .enh-section h2 {
   margin: 0 0 8px;
   font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.012em;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -2216,8 +2220,7 @@ kbd {
 .empty-enhanced h2 {
   margin: 0;
   font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-weight: 600;
 }
 
 .empty-enhanced p {
@@ -2358,7 +2361,7 @@ kbd {
 
   align-self: flex-end;
   border-radius: 14px 14px 4px 14px;
-  background: var(--accent-tint);
+  background: color-mix(in srgb, var(--accent) 6%, var(--paper));
 }
 
 /* Consecutive lines from one speaker read as one block. */
@@ -2579,7 +2582,7 @@ kbd {
 }
 
 .live-transcript .seg.me {
-  background: var(--accent-tint);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
   box-shadow: none;
 }
 
@@ -2668,8 +2671,7 @@ kbd {
 .recipe-card h3 {
   margin: 0;
   font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-weight: 600;
 }
 
 .recipe-card p {
@@ -2771,8 +2773,7 @@ kbd {
 .settings-head h2 {
   margin: 0;
   font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-weight: 600;
 }
 
 .settings-desc {
@@ -3082,7 +3083,7 @@ kbd {
 .chat-title {
   margin: 0;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -3186,7 +3187,7 @@ kbd {
 }
 
 .chat-bubble strong {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .chat-msg.user .chat-bubble {
@@ -3454,8 +3455,7 @@ kbd {
 .modal-head h2 {
   margin: 2px 0 0;
   font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.018em;
+  font-weight: 600;
 }
 
 .modal-lede {
@@ -3687,8 +3687,7 @@ kbd {
 
 .meeting-banner-title {
   font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -3721,7 +3720,7 @@ kbd {
 
 .boot-mark {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.035em;
 }
@@ -3743,8 +3742,7 @@ kbd {
 .coming-copy strong {
   overflow-wrap: anywhere;
   font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-weight: 600;
 }
 
 .coming-copy span {
@@ -3908,7 +3906,7 @@ kbd {
 
 .reminder-title {
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .reminder-meta {

@@ -1079,11 +1079,23 @@ export function matchSpeaker(
   return { profile, score: 0 };
 }
 
+// One line per bullet, list and heading markers dropped, joined with a dot.
+function previewLines(lines: string[]): string {
+  return lines
+    .map((line) => line.replace(/^\s*(?:[-*•]|#+|\d+[.)])\s+/, '').trim())
+    .filter(Boolean)
+    .join(' · ');
+}
+
 export function noteSummary(note: Note): string {
-  const enhanced = enhancedText(note).trim();
-  if (enhanced) return truncate(enhanced.replace(/\s+/g, ' '), 160);
+  const bullets = previewLines(
+    note.enhanced?.sections.flatMap((section) =>
+      section.bullets.map((bullet) => bullet.text),
+    ) ?? [],
+  );
+  if (bullets) return truncate(bullets, 160);
   if (note.rawNotes.trim()) {
-    return truncate(note.rawNotes.replace(/\s+/g, ' '), 160);
+    return truncate(previewLines(note.rawNotes.split('\n')), 160);
   }
   if (note.transcript.length > 0) {
     return truncate(
